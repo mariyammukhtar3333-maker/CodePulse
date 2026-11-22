@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CodePulse | Initial Owner Setup</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .setup-wrap {
+        min-height: 80vh;
+        display: grid;
+        place-items: center;
+        padding: 30px 16px;
+      }
+      .setup-card {
+        width: min(520px, 100%);
+        padding: 30px;
+        border: 1px solid #b99a4a66;
+        border-radius: 20px;
+        background: var(--card-bg, rgba(255, 255, 255, 0.06));
+      }
+      .setup-card label {
+        display: block;
+        margin: 14px 0 6px;
+      }
+      .setup-card input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 12px;
+        border-radius: 9px;
+        border: 1px solid #8888;
+        background: transparent;
+        color: inherit;
+      }
+      .setup-card button {
+        width: 100%;
+        margin-top: 20px;
+        padding: 13px;
+        border: 0;
+        border-radius: 9px;
+        background: #c9a34a;
+        font-weight: 700;
+      }
+      .hint {
+        opacity: 0.75;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="setup-wrap">
+      <section class="setup-card">
+        <p>CODEPULSE · INITIALIZATION</p>
+        <h1>Create the Owner account</h1>
+        <p class="hint">
+          This one-time local setup creates the first company owner. Keep the
+          setup key private and change it before deployment.
+        </p>
+        <form id="ownerSetupForm">
+          <label>Setup key</label
+          ><input id="setupKey" type="password" required />
+          <label>Owner full name</label><input id="ownerName" required />
+          <label>Owner email</label
+          ><input id="ownerEmail" type="email" required />
+          <label>Password (minimum 10 characters)</label
+          ><input id="ownerPassword" type="password" minlength="10" required />
+          <button type="submit">Create Owner account</button>
+        </form>
+        <p id="setupMessage" role="status"></p>
+        <a href="login.html">Go to login</a>
+      </section>
+    </main>
+    <script src="js/setup-owner.js"></script>
+  </body>
+</html>

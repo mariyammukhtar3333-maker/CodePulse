@@ -1,1 +1,52 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner Dashboard | CodePulse</title><link rel="stylesheet" href="../css/style.css"></head><body><header class="site-header"><a class="brand" href="../index.html">Code<span>Pulse</span></a><nav class="nav"><a href="owner-dashboard.html">Owner UI</a><a href="employee-dashboard.html">Employee UI</a><a href="client-portal.html">Client UI</a><a href="../login.html">Logout UI</a><button class="theme-toggle" data-theme-toggle type="button">☾ Dark mode</button></nav></header><main><section class="page-hero"><p class="eyebrow">PORTAL UI PREVIEW ONLY</p><h1>Owner Dashboard</h1><p class="lead">Company-wide overview, company management, access administration, reports.</p></section><section class="card"><h2>Planned sections</h2><ul><li>Employees & departments</li><li>Projects and tasks</li><li>Meetings & calendar</li><li>Attendance and leave</li><li>Invoices and finance</li><li>Reports</li><li>Roles and settings</li></ul><p>This static page is not access-controlled. Connect a backend and enforce permissions before using real company data.</p></section></main><footer class="site-footer"><p>CodePulse · Software, people, progress</p><small>UI starter only · <span data-year></span></small></footer><script src="../js/app.js"></script></body></html>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Owner Dashboard | CodePulse</title><link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/portal.css">
+</head>
+<body data-role="owner">
+<header class="portal-top"><a class="brand" href="../index.html">Code<span>Pulse</span></a>
+<div class="top-actions"><span id="userBadge">Loading account…</span><button id="themeButton" class="ghost">Toggle theme</button><button id="logoutButton" class="gold">Log out</button></div></header>
+<div class="portal-shell">
+<aside class="sidebar"><p class="eyebrow">WORKSPACE</p><h2>Owner Dashboard</h2>
+<a href="owner-dashboard.html">Owner</a><a href="manager-dashboard.html">Manager</a><a href="employee-dashboard.html">Employee</a><a href="client-portal.html">Client</a>
+<div class="side-note">Your access is controlled by your account role and permissions.</div></aside>
+<main class="portal-main">
+<section class="welcome"><p class="eyebrow">CODEPULSE / OWNER</p><h1 id="welcomeTitle">Owner Dashboard</h1><p>Manage the company, people, permissions and project delivery from one secure workspace.</p></section>
+<div id="notice" class="notice" role="status"></div>
+<section class="stats" id="stats"></section>
+
+<section class="grid-two">
+<div class="panel"><p class="eyebrow">PEOPLE</p><h2>Create account</h2><form id="createUserForm" class="form-grid">
+<label>Full name<input name="name" required></label><label>Email<input name="email" type="email" required></label>
+<label>Role<select name="role"><option value="manager">Manager</option><option value="employee">Employee</option></select></label>
+<label>Department<input name="department" placeholder="e.g. Web Development"></label><button class="gold" type="submit">Create & generate activation link</button></form><div id="activationResult"></div></div>
+<div class="panel"><p class="eyebrow">CLIENTS</p><h2>Create client</h2><form id="createClientForm" class="form-grid">
+<label>Client name<input name="name" required></label><label>Client email<input name="email" type="email" required></label>
+<label>Assign manager<select name="managerId" id="clientManagerSelect"><option value="">No manager yet</option></select></label><button class="gold" type="submit">Create client account</button></form></div>
+</section>
+<section class="panel"><p class="eyebrow">ACCESS CONTROL</p><h2>Manager permissions</h2><form id="permissionForm" class="form-grid">
+<label>Select manager<select name="managerId" id="permissionManager" required><option value="">Select manager</option></select></label>
+<div class="permission-grid">
+<label><input type="checkbox" name="create_clients"> Create clients</label><label><input type="checkbox" name="manage_projects"> Manage projects</label>
+<label><input type="checkbox" name="manage_department_tasks"> Assign department tasks</label><label><input type="checkbox" name="review_submissions"> Review submissions</label>
+<label><input type="checkbox" name="schedule_meetings"> Schedule meetings</label><label><input type="checkbox" name="distribute_payroll"> Prepare payroll</label></div>
+<button class="gold" type="submit">Save manager permissions</button></form><p class="muted">Managers can only access clients and projects assigned to them. Permissions are checked by the backend.</p></section>
+<section class="grid-two">
+<div class="panel"><p class="eyebrow">PROJECT DELIVERY</p><h2>Create project</h2><form id="createProjectForm" class="form-grid">
+<label>Project name<input name="name" required></label><label>Client<select name="clientId" id="projectClientSelect"><option value="">Select client</option></select></label>
+<label>Manager<select name="managerId" id="projectManagerSelect"><option value="">Unassigned</option></select></label><label>Due date<input name="dueDate" type="date"></label>
+<label class="wide">Description<textarea name="description" rows="3"></textarea></label><button class="gold" type="submit">Create project</button></form></div>
+<div class="panel"><p class="eyebrow">TASK MANAGEMENT</p><h2>Assign task</h2><form id="createTaskForm" class="form-grid">
+<label>Project<select name="projectId" id="taskProjectSelect" required><option value="">Select project</option></select></label><label>Employee<select name="assignedTo" id="taskEmployeeSelect"><option value="">Unassigned</option></select></label>
+<label>Task title<input name="title" required></label><label>Due date<input name="dueDate" type="date"></label><label class="wide">Description<textarea name="description" rows="2"></textarea></label>
+<button class="gold" type="submit">Assign task</button></form></div></section>
+<section class="panel"><p class="eyebrow">ACCOUNT DIRECTORY</p><h2>People & accounts</h2><div id="usersList" class="data-list">Loading…</div></section>
+<section class="panel"><p class="eyebrow">PAYROLL APPROVAL</p><h2>Payroll requests</h2><div id="payrollList" class="data-list">Loading…</div></section>
+
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">WORKSPACE DATA</p><h2>Projects</h2></div><button class="ghost" id="refreshButton">Refresh data</button></div><div id="projectsList" class="data-list">Loading…</div></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">ASSIGNED WORK</p><h2>Tasks</h2></div></div><div id="tasksList" class="data-list">Loading…</div></section>
+<section class="panel" id="submissionsPanel"><div class="panel-head"><div><p class="eyebrow">FILES & REVIEW</p><h2>Submissions</h2></div></div><div id="submissionsList" class="data-list">Loading…</div></section>
+</main></div>
+<script src="portal.js"></script></body></html>

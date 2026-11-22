@@ -1,1 +1,26 @@
-<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Client Portal | CodePulse</title><link rel="stylesheet" href="../css/style.css"></head><body><header class="site-header"><a class="brand" href="../index.html">Code<span>Pulse</span></a><nav class="nav"><a href="owner-dashboard.html">Owner UI</a><a href="employee-dashboard.html">Employee UI</a><a href="client-portal.html">Client UI</a><a href="../login.html">Logout UI</a><button class="theme-toggle" data-theme-toggle type="button">☾ Dark mode</button></nav></header><main><section class="page-hero"><p class="eyebrow">PORTAL UI PREVIEW ONLY</p><h1>Client Portal</h1><p class="lead">A client should only see their own project updates, deliverables, meeting notes, and invoices.</p></section><section class="card"><h2>Planned sections</h2><ul><li>My projects</li><li>Deliverables</li><li>Meetings</li><li>Invoices</li><li>Support requests</li></ul><p>This static page is not access-controlled. Connect a backend and enforce permissions before using real company data.</p></section></main><footer class="site-footer"><p>CodePulse · Software, people, progress</p><small>UI starter only · <span data-year></span></small></footer><script src="../js/app.js"></script></body></html>
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Portal | CodePulse</title><link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/portal.css">
+</head>
+<body data-role="client">
+<header class="portal-top"><a class="brand" href="../index.html">Code<span>Pulse</span></a>
+<div class="top-actions"><span id="userBadge">Loading account…</span><button id="themeButton" class="ghost">Toggle theme</button><button id="logoutButton" class="gold">Log out</button></div></header>
+<div class="portal-shell">
+<aside class="sidebar"><p class="eyebrow">WORKSPACE</p><h2>Client Portal</h2>
+<a href="owner-dashboard.html">Owner</a><a href="manager-dashboard.html">Manager</a><a href="employee-dashboard.html">Employee</a><a href="client-portal.html">Client</a>
+<div class="side-note">Your access is controlled by your account role and permissions.</div></aside>
+<main class="portal-main">
+<section class="welcome"><p class="eyebrow">CODEPULSE / CLIENT</p><h1 id="welcomeTitle">Client Portal</h1><p>Follow your projects, submit files and review feedback from your project manager.</p></section>
+<div id="notice" class="notice" role="status"></div>
+<section class="stats" id="stats"></section>
+
+<section class="panel"><p class="eyebrow">CLIENT DELIVERY</p><h2>Submit project files</h2><form id="clientUploadForm" class="form-grid" enctype="multipart/form-data"><label>Project<select name="projectId" id="clientProjectSelect" required><option value="">Select your project</option></select></label><label>Choose file<input name="file" type="file" required></label><label class="wide">Note<textarea name="note" rows="2" placeholder="Describe your submission"></textarea></label><button class="gold" type="submit">Submit project files</button></form></section>
+
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">WORKSPACE DATA</p><h2>Projects</h2></div><button class="ghost" id="refreshButton">Refresh data</button></div><div id="projectsList" class="data-list">Loading…</div></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">ASSIGNED WORK</p><h2>Tasks</h2></div></div><div id="tasksList" class="data-list">Loading…</div></section>
+<section class="panel" id="submissionsPanel"><div class="panel-head"><div><p class="eyebrow">FILES & REVIEW</p><h2>Submissions</h2></div></div><div id="submissionsList" class="data-list">Loading…</div></section>
+</main></div>
+<script src="portal.js"></script></body></html>

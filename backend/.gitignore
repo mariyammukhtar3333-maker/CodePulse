@@ -1,3 +1,8 @@
 node_modules/
 .env
+<<<<<<< HEAD
 *.log
+=======
+data/
+uploads/
+>>>>>>> 0ad7b83 (Update CodePulse full-stack website and role-based portal)

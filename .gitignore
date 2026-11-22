@@ -1,2 +1,8 @@
+<<<<<<< HEAD
 node_modules/
 .env
+=======
+backend/node_modules/
+backend/.env
+*.log
+>>>>>>> 0ad7b83 (Update CodePulse full-stack website and role-based portal)
