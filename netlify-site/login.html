@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodePulse | Secure Portal Login</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .auth-wrap {
+        min-height: 75vh;
+        display: grid;
+        place-items: center;
+        padding: 40px 18px;
+      }
+      .auth-card {
+        width: min(460px, 100%);
+        padding: 32px;
+        border: 1px solid var(--border-color, #ddd);
+        border-radius: 22px;
+        background: var(--card-bg, rgba(255, 255, 255, 0.06));
+        box-shadow: 0 20px 70px #0002;
+      }
+      .auth-card h1 {
+        margin: 0 0 8px;
+      }
+      .auth-card p {
+        opacity: 0.75;
+      }
+      .auth-card label {
+        display: block;
+        margin: 16px 0 6px;
+      }
+      .auth-card input {
+        width: 100%;
+        padding: 13px;
+        border-radius: 10px;
+        border: 1px solid #8885;
+        background: transparent;
+        color: inherit;
+      }
+      .auth-card button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 13px;
+        border: 0;
+        border-radius: 10px;
+        background: #c9a34a;
+        color: #151515;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      #authMessage {
+        margin-top: 14px;
+        min-height: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a class="logo" href="index.html">CodePulse</a>
+      </div>
+    </header>
+    <main class="auth-wrap">
+      <section class="auth-card">
+        <p>CODEPULSE WORKSPACE</p>
+        <h1>Welcome back</h1>
+        <p>Sign in to your authorized workspace.</p>
+        <form id="loginForm">
+          <label for="email">Email</label
+          ><input id="email" type="email" required autocomplete="username" />
+          <label for="password">Password</label
+          ><input
+            id="password"
+            type="password"
+            required
+            autocomplete="current-password"
+          />
+          <button type="submit">Sign in</button>
+        </form>
+        <div id="authMessage" role="status"></div>
+        <p>
+          <small
+            >First-time owner? Use the setup instructions in the backend
+            README.</small
+          >
+        </p>
+      </section>
+    </main>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

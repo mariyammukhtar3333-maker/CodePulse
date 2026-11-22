@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Home | CodePulse</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">Code<span>Pulse</span></a>
+      <nav class="nav">
+        <a href="index.html">Website</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact</a>
+        <a href="careers.html">Careers</a>
+        <a href="login.html">Portal Login</a>
+        <button class="theme-toggle" data-theme-toggle type="button">
+          ☾ Dark mode
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="eyebrow">SOFTWARE • PEOPLE • PROGRESS</p>
+        <h1>Build better work.<br /><span>Manage it with clarity.</span></h1>
+        <p class="lead">
+          CodePulse brings software services, projects, team operations, and
+          client collaboration into one organized workspace.
+        </p>
+        <div class="actions">
+          <a class="button" href="services.html">Explore services</a
+          ><a class="button button-soft" href="careers.html">Explore careers</a>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">WHAT WE DO</p>
+          <h2>Digital solutions around your goals</h2>
+        </div>
+        <div class="grid three">
+          <article class="card">
+            <div class="card-icon">⌘</div>
+            <h3>Web Development</h3>
+            <p>Responsive websites and web applications.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">▦</div>
+            <h3>Custom Software</h3>
+            <p>Tools for business workflows and operations.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✧</div>
+            <h3>UI/UX Design</h3>
+            <p>Clear, accessible user experiences.</p>
+          </article>
+        </div>
+      </section>
+      <section class="split-panel">
+        <div>
+          <p class="eyebrow">ONE WORKSPACE</p>
+          <h2>Company teams and clients, connected.</h2>
+          <p>
+            Owner, employee, and client views should only show data their
+            signed-in account is allowed to access.
+          </p>
+          <a class="button" href="login.html">Portal login</a>
+        </div>
+        <div class="mini-dashboard">
+          <h3>Workspace preview</h3>
+          <div class="mini-stat">
+            <span>Active projects</span><strong>08</strong>
+          </div>
+          <div class="progress"><span style="width: 72%"></span></div>
+          <div class="mini-stat">
+            <span>Tasks in progress</span><strong>24</strong>
+          </div>
+          <div class="progress"><span style="width: 48%"></span></div>
+          <p><small>Illustrative sample data only</small></p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">LEADERSHIP</p>
+          <h2>People behind the work</h2>
+          <p>
+            Meet the leadership team guiding CodePulse. Replace sample profiles
+            with approved real team details.
+          </p>
+        </div>
+        <div class="grid two">
+          <article class="card profile-card">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400"
+              alt="Professional portrait placeholder"
+            />
+            <h3>Founder & Managing Director</h3>
+            <p>
+              Sets company direction, builds client relationships and supports
+              teams in delivering reliable digital solutions.
+            </p>
+            <span class="pill">Leadership</span>
+          </article>
+          <article class="card profile-card">
+            <img
+              src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400"
+              alt="Professional portrait placeholder"
+            />
+            <h3>Operations Director</h3>
+            <p>
+              Coordinates departments, improves delivery processes and helps
+              teams collaborate effectively.
+            </p>
+            <span class="pill">Operations</span>
+          </article>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">OUR PEOPLE</p>
+          <h2>A collaborative team</h2>
+          <p>Sample team profiles for the website prototype.</p>
+        </div>
+        <div class="grid three">
+          <article class="card profile-card">
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400"
+              alt="Developer profile placeholder"
+            />
+            <h3>Alex Morgan</h3>
+            <p>Frontend Developer</p>
+            <small>Builds accessible, responsive interfaces.</small>
+          </article>
+          <article class="card profile-card">
+            <img
+              src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400"
+              alt="Designer profile placeholder"
+            />
+            <h3>Samira Khan</h3>
+            <p>UI/UX Designer</p>
+            <small>Turns user needs into clear experiences.</small>
+          </article>
+          <article class="card profile-card">
+            <img
+              src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400"
+              alt="Backend developer profile placeholder"
+            />
+            <h3>Daniel Lee</h3>
+            <p>Backend Developer</p>
+            <small>Develops APIs and application services.</small>
+          </article>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">LIVE API INTEGRATION</p>
+          <h2>Product data from a public API</h2>
+          <p>Sample live data fetched through the CodePulse Express backend.</p>
+        </div>
+        <div id="api-products" class="api-grid">
+          <p class="api-status">Loading…</p>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <p>CodePulse · Software, people, progress</p>
+      <small>UI starter only · <span data-year></span></small>
+    </footer>
+    <script src="js/app.js"></script>
+  </body>
+</html>
